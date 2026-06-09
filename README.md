@@ -1,10 +1,12 @@
-# Sistema de Produtos com Login
+# Sistema de Produtos MVC
 
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-5.x-000000?style=for-the-badge&logo=express&logoColor=white)
 ![EJS](https://img.shields.io/badge/EJS-Templates-B4CA65?style=for-the-badge)
 
-Aplicacao web desenvolvida com Node.js, Express e EJS para gerenciamento simples de produtos. O sistema possui autenticacao por sessao, paginas protegidas e operacoes basicas de cadastro, listagem, edicao e exclusao de produtos.
+Aplicacao web em Node.js e Express organizada no padrao MVC.
+O projeto permite autenticar um usuario e gerenciar produtos com cadastro, listagem, edicao e exclusao.
+Tambem possui documentacao interna com JSDoc em Models e Controllers para melhorar manutencao e IntelliSense no VS Code.
 
 ## Stack Tecnologica
 
@@ -13,33 +15,21 @@ Aplicacao web desenvolvida com Node.js, Express e EJS para gerenciamento simples
 - EJS
 - Express Session
 - Body Parser
+- JavaScript CommonJS
 - HTML5
 - CSS3
 
 ## Funcionalidades
 
-- Login de usuario com sessao
-- Protecao de rotas para usuarios nao autenticados
-- Pagina inicial protegida
-- Pagina "Sobre"
-- Pagina "Contato"
+- Login com usuario e senha fixos para ambiente de estudo
+- Controle de sessao com `express-session`
+- Middleware para proteger rotas privadas
 - Listagem de produtos
-- Cadastro de novos produtos
-- Edicao de produtos existentes
+- Cadastro de produtos
+- Edicao de produtos
 - Exclusao de produtos
-- Renderizacao de paginas usando EJS
-- Arquivos estaticos servidos pela pasta `public`
-
-## Demonstracao Visual
-
-Adicione aqui prints ou GIFs da aplicacao funcionando.
-
-Exemplo:
-
-```md
-![Tela de Login](./docs/login.png)
-![Lista de Produtos](./docs/produtos.png)
-```
+- Views renderizadas com EJS
+- Documentacao JSDoc nos arquivos de Model e Controller
 
 ## Estrutura do Projeto
 
@@ -71,29 +61,42 @@ trabalho.java/
 |   |-- produto.ejs
 |   `-- sobre.ejs
 |-- package.json
-`-- package-lock.json
+|-- package-lock.json
+`-- README.md
 ```
+
+## Documentacao Interna
+
+O projeto utiliza JSDoc para documentar as camadas principais:
+
+- `models/produtoModel.js`: documenta a classe de manipulacao de produtos, parametros, retornos e excecoes.
+- `controllers/produtoController.js`: documenta os metodos HTTP de produtos com tipos do Express.
+- `controllers/authController.js`: documenta os metodos HTTP de autenticacao com tipos do Express.
+
+No VS Code, ao passar o mouse sobre os metodos documentados, o editor exibe descricoes, parametros e tipos esperados.
 
 ## Pre-requisitos
 
-Antes de comecar, voce precisa ter instalado:
+Antes de rodar o projeto, instale:
 
-- Node.js
+- Node.js 18 ou superior
 - npm
+- Git
 
-Para verificar se ja possui os dois instalados:
+Verifique as instalacoes:
 
 ```bash
 node -v
 npm -v
+git --version
 ```
 
-## Como Rodar o Projeto
+## Instalacao e Execucao
 
 Clone o repositorio:
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/PedroHenriqueGoetz/trabalho.java.git
 ```
 
 Acesse a pasta do projeto:
@@ -108,7 +111,7 @@ Instale as dependencias:
 npm install
 ```
 
-Inicie a aplicacao:
+Execute o projeto em modo de desenvolvimento:
 
 ```bash
 node apps.js
@@ -120,9 +123,20 @@ Acesse no navegador:
 http://localhost:3000
 ```
 
-## Credenciais de Acesso
+## Variaveis de Ambiente
 
-Use as credenciais abaixo para acessar o sistema:
+O projeto atual ainda possui configuracoes diretamente no arquivo `apps.js`, mas a estrutura recomendada para um arquivo `.env` e:
+
+```env
+PORT=3000
+SESSION_SECRET=sua_chave_secreta
+ADMIN_EMAIL=admin@email.com
+ADMIN_PASSWORD=123
+```
+
+Nao envie senhas reais, tokens ou chaves privadas para o GitHub.
+
+## Credenciais de Teste
 
 ```text
 Email: admin@email.com
@@ -136,7 +150,7 @@ Senha: 123
 | GET | `/login` | Exibe a pagina de login |
 | POST | `/login` | Realiza o login |
 | GET | `/logout` | Encerra a sessao |
-| GET | `/` | Exibe a pagina inicial |
+| GET | `/` | Exibe a pagina inicial protegida |
 | GET | `/sobre` | Exibe a pagina sobre |
 | GET | `/contato` | Exibe a pagina de contato |
 | GET | `/produtos` | Lista os produtos |
@@ -146,30 +160,13 @@ Senha: 123
 | POST | `/produtos/editar/:id` | Atualiza um produto |
 | GET | `/produtos/deletar/:id` | Remove um produto |
 
-## Variaveis de Ambiente e Configuracao
-
-Atualmente, o projeto nao utiliza arquivo `.env`. A configuracao da sessao esta definida diretamente no arquivo `apps.js`:
-
-```js
-secret: 'segredo123'
-```
-
-Para uma versao mais segura, recomenda-se usar variaveis de ambiente:
-
-```env
-PORT=3000
-SESSION_SECRET=sua_chave_secreta
-```
-
-Depois, o codigo pode ser adaptado para ler essas informacoes com `process.env`.
-
 ## Observacoes
 
-- Os produtos sao armazenados em memoria, dentro de um array no arquivo `models/produtoModel.js`.
+- Os produtos sao armazenados em memoria no arquivo `models/produtoModel.js`.
 - Ao reiniciar o servidor, os produtos cadastrados sao apagados.
 - O projeto ainda nao utiliza banco de dados.
-- O script `npm start` ainda nao esta configurado no `package.json`; por isso, a aplicacao deve ser iniciada com `node apps.js`.
+- A aplicacao segue uma organizacao MVC com separacao entre rotas, controllers, models e views.
 
 ## Autor
 
-Desenvolvido como projeto de estudo usando Node.js, Express e EJS.
+Pedro Henrique Goetz
